@@ -2,7 +2,7 @@
 
 **Databricks · PySpark · Spark SQL · Delta Lake · Unity Catalog · Databricks Genie**
 
-An end-to-end retail analytics portfolio project that turns synthetic order records into validated, governed reporting tables, executive visualizations and SQL-backed conversational analytics. The project covers the 2025 calendar year across four U.S. regions and five product categories.
+A retail analytics engineering case study that transforms synthetic order records into validated, governed reporting tables, executive visualizations and SQL-backed conversational analytics. The project covers the 2025 calendar year across four U.S. regions and five product categories.
 
 > **Dataset disclosure:** All records and business results are deterministic and synthetic. This project demonstrates analytical and engineering methods, not actual retailer performance.
 
@@ -94,13 +94,11 @@ In a single executive-summary test, all nine requested business metrics matched 
 
 Additional test evidence: [prompt](screenshots/genie_validation_prompt.png) · [monthly trend](screenshots/genie_monthly_sales.png) · [regional sales](screenshots/genie_regional_sales.png) · [category sales](screenshots/genie_category_sales.png) · [customer ranking](screenshots/genie_top_customers.png) · [delivery rankings](screenshots/genie_delivery_rankings.png).
 
-## Reproduce the pipeline
+## Execution environment and reproducibility
 
-1. Import `Retail_Sales_Lakehouse.ipynb` into a Databricks Python notebook. Attach compatible serverless compute with PySpark, Delta Lake, pandas, and access to a writable Unity Catalog catalog.
-2. Confirm the setup cell's current catalog and project schema (`retail_lakehouse_portfolio`). Use an isolated sandbox, not a production schema.
-3. Run executable cells in order. The notebook generates the data locally in Spark, writes six managed tables, validates the pipeline, and creates the original HTML visualizations with `displayHTML`.
-4. Check that the validation cell prints `12/12 checks passed` and that the reconciled gross sales equal `$5,619,771.80`.
-5. Optionally configure a Genie Agent on the three Gold tables following section 11 of the notebook; it requires compatible Databricks permissions and a SQL warehouse. The public notebook does not recreate the private agent, notebook dashboard or report as workspace objects.
+The notebook requires Databricks Python compute with PySpark, Delta Lake, pandas and write access to an isolated Unity Catalog schema (`retail_lakehouse_portfolio`). Execute the notebook in order to generate synthetic records, populate six managed tables, reconcile revenue and render the HTML visualizations. Expected validation: 12/12 checks passed and $5,619,771.80 in reconciled delivered sales.
+
+The separate Genie Agent configuration is documented in section 11 of the notebook and requires a compatible SQL warehouse and permissions. The public notebook does not recreate the private agent, notebook dashboard or report as workspace objects.
 
 **Write behavior:** Running the pipeline uses overwrite mode for the six named project tables. No external dataset or credentials are included or required in the notebook. The original executed outputs are preserved as tables/text and static chart images in the public copy.
 
