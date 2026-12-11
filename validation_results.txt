@@ -1,0 +1,14 @@
+PASS | Raw row count
+PASS | Exact duplicates removed
+PASS | Invalid rows quarantined
+PASS | Clean order count
+PASS | Raw-to-clean reconciliation
+PASS | Unique order IDs
+PASS | Positive quantities and prices
+PASS | Customer coverage
+PASS | Monthly grain
+PASS | Gold order counts reconcile
+PASS | Gold sales reconcile exactly
+PASS | On-time counts valid
+12/12 checks passed
+Delivered sales: $5,619,771.80 | Delivered orders: 18,000 | On-time: 61.11%
